@@ -5,24 +5,27 @@ let URL = "https://pokeapi.co/api/v2/pokemon";
 
 
 const getData = (async () => {
-
+    try {
         const getDataRaw = await fetch("https://pokeapi.co/api/v2/pokemon/")
         const data = await getDataRaw.json()
         const pokemones = data.results
     
-        
-    pokemones.forEach(pokemon => {
-        const pokeNombre = pokemon.name
-        const pokeURL = pokemon.url
+    
+        pokemones.forEach(pokemon => {
+            const pokeNombre = pokemon.name
+            const pokeURL = pokemon.url
 
-        fetch(pokeURL)
-            .then((response) => response.json())
-            .then((data) => {
-                mostrarPokemon(data);
-            });
+            fetch(pokeURL)
+                .then((response) => response.json())
+                .then((data) => {
+                    mostrarPokemon(data);
+                });
 
     
-    });
+        });
+    } catch (error) {
+        console.error("Error al obtener los datos:", error.meesage);
+    }    
 })()
 
 function mostrarPokemon(poke) {
