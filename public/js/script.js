@@ -6,10 +6,11 @@ let URL = "https://pokeapi.co/api/v2/pokemon";
 
 const getData = (async () => {
 
-    const getDataRaw = await fetch("https://pokeapi.co/api/v2/pokemon/")
-    const data = await getDataRaw.json()
-    const pokemones = data.results
-
+        const getDataRaw = await fetch("https://pokeapi.co/api/v2/pokemon/")
+        const data = await getDataRaw.json()
+        const pokemones = data.results
+    
+        
     pokemones.forEach(pokemon => {
         const pokeNombre = pokemon.name
         const pokeURL = pokemon.url
